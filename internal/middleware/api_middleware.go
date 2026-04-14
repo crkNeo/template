@@ -2,6 +2,9 @@ package middleware
 
 import (
 	"fmt"
+	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
+	"goTemplate/internal/utils"
 	"strings"
 )
 
@@ -11,14 +14,14 @@ func AuthMiddleware() gin.HandlerFunc {
 
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" {
-			FailedResponse(c, -1, "Authorization header is required")
+			utils.FailedResponse(c, -1, "Authorization header is required")
 			c.Abort()
 			return
 		}
 
 		bearerToken := strings.Split(authHeader, " ")
 		if len(bearerToken) != 2 {
-			FailedResponse(c, -1, "Invalid token format")
+			utils.FailedResponse(c, -1, "Invalid token format")
 			c.Abort()
 			return
 		}
@@ -33,7 +36,7 @@ func AuthMiddleware() gin.HandlerFunc {
 		})
 
 		if err != nil {
-			FailedResponse(c, -1, err.Error())
+			utils.FailedResponse(c, -1, err.Error())
 			c.Abort()
 			return
 		}
@@ -42,7 +45,7 @@ func AuthMiddleware() gin.HandlerFunc {
 			c.Set("userId", claims["userId"])
 			c.Next()
 		} else {
-			FailedResponse(c, -1, "Invalid token")
+			utils.FailedResponse(c, -1, "Invalid token")
 			c.Abort()
 			return
 		}

@@ -1,6 +1,9 @@
 package utils
 
-import "net/http"
+import (
+	"github.com/gin-gonic/gin"
+	"net/http"
+)
 
 func SuccessResponse(c *gin.Context, data ...any) {
 	responseData := gin.H{
@@ -29,4 +32,8 @@ func FailedResponse(c *gin.Context, code int, message string) {
 
 func InputInvalidResponse(c *gin.Context) {
 	FailedResponse(c, 1, "Input is invalid")
+}
+
+func UnauthorizedResponse(c *gin.Context, message string) {
+	FailedResponse(c, 401, message)
 }

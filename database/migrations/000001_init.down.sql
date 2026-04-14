@@ -1,0 +1,7 @@
+-- Drop schemas
+DROP SCHEMA IF EXISTS api CASCADE;
+DROP SCHEMA IF EXISTS private CASCADE;
+
+-- Drop extensions
+DROP EXTENSION IF EXISTS pgcrypto;
+DROP EXTENSION IF EXISTS "uuid-ossp";
